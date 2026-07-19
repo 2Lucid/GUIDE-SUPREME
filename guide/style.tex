@@ -1,7 +1,7 @@
 % =====================================================================
-%  style.tex — identité visuelle partagée des modules du Coffre
-%  Compilé avec tectonic (moteur XeTeX). Polices système macOS.
-%  \input{style} en tête de chaque module, puis \module{...}{...}{...}
+% style.tex, identité visuelle partagée des modules du Coffre
+% Compilé avec tectonic (moteur XeTeX). Polices système macOS.
+% \input{style} en tête de chaque module, puis \module{...}{...}{...}
 % =====================================================================
 \usepackage{fontspec}
 \usepackage[a4paper,margin=26mm,top=28mm,bottom=26mm]{geometry}
@@ -16,17 +16,17 @@
 \usepackage{hyperref}
 
 % ---------- palette (dérivée du coffre) ----------
-\definecolor{encre}{HTML}{191C21}     % texte
-\definecolor{graphite}{HTML}{17191D}  % noir profond
-\definecolor{acier}{HTML}{737B85}     % gris moyen
-\definecolor{gris}{HTML}{6C747E}      % gris secondaire
+\definecolor{encre}{HTML}{191C21} % texte
+\definecolor{graphite}{HTML}{17191D} % noir profond
+\definecolor{acier}{HTML}{737B85} % gris moyen
+\definecolor{gris}{HTML}{6C747E} % gris secondaire
 \definecolor{grisclair}{HTML}{9AA1AA} % gris clair
-\definecolor{papier}{HTML}{ECEEF1}    % fond froid
-\definecolor{rule}{HTML}{D4D8DE}      % filets
-\definecolor{lumiere}{HTML}{33587D}   % bleu acier (accent lisible sur blanc)
-\definecolor{lueur}{HTML}{D6E7FA}     % bleu pâle (fonds de bloc)
-\definecolor{refus}{HTML}{B0555C}     % rouge (pièges)
-\definecolor{vert}{HTML}{45735A}      % vert (bonnes pratiques)
+\definecolor{papier}{HTML}{ECEEF1} % fond froid
+\definecolor{rule}{HTML}{D4D8DE} % filets
+\definecolor{lumiere}{HTML}{33587D} % bleu acier (accent lisible sur blanc)
+\definecolor{lueur}{HTML}{D6E7FA} % bleu pâle (fonds de bloc)
+\definecolor{refus}{HTML}{B0555C} % rouge (pièges)
+\definecolor{vert}{HTML}{45735A} % vert (bonnes pratiques)
 
 % ---------- polices (mêmes familles que le coffre) ----------
 \setmainfont{Helvetica Neue}[
@@ -70,7 +70,7 @@
 \fancyfoot[R]{\mono\scriptsize\color{grisclair}\thepage}
 
 % ---------- blocs d'appel (callouts) ----------
-% \conseil{...}  \piege{...}  \aretenir{...}  chacun avec un bandeau mono
+% \conseil{...} \piege{...} \aretenir{...} chacun avec un bandeau mono
 \newtcolorbox{callout}[2]{
   enhanced, breakable, boxrule=0pt, frame hidden,
   borderline west={2pt}{0pt}{#1},
@@ -85,7 +85,7 @@
 \newenvironment{aretenir}{\begin{callout}{vert}{À retenir}}{\end{callout}}
 
 % ---------- glossaire bilingue (DNL anglais) ----------
-% \enfr{English term}{terme français} — inline
+% \enfr{English term}{terme français}, inline
 \newcommand{\enfr}[2]{{\itshape #1}\,\textcolor{gris}{\mono\footnotesize(#2)}}
 
 % ---------- couverture de module ----------

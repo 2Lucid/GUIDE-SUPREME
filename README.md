@@ -1,4 +1,4 @@
-# GUIDE SUPRÊME — Comment gagner tous les concours en DNL
+# GUIDE SUPRÊME : Comment gagner tous les concours en DNL
 
 > L'héritage de la classe · Promo 2026 · transmis par Clément Bellet-Odent & Lucas Gerhardt
 
@@ -9,7 +9,7 @@ ligne, sans serveur, sans installation, sur Windows comme sur Mac.
 
 ## La formation (7 modules)
 
-Les vrais conseils qui nous ont fait gagner, module par module — écrits cash, pas en
+Les vrais conseils qui nous ont fait gagner, module par module, écrits cash, pas en
 langue de bois :
 
 | # | Module | En deux mots |
@@ -18,7 +18,7 @@ langue de bois :
 | 01 | **La méthode de projet** | Partir d'un problème *utile et grand*, cadrer, prototyper, *mesurer = gagner* |
 | 02 | **L'art de convaincre** | **Arrondir sans mentir**, montrer un vrai produit, oral naturel, récit |
 | 03 | **L'IA comme moteur** | Un accélérateur pour *tous* les domaines, utilisé avec tête, PDF en LaTeX |
-| 04 | **La boîte à outils** | Git/GitHub, Vercel, domaines — le minimum vital |
+| 04 | **La boîte à outils** | Git/GitHub, Vercel, domaines, le minimum vital |
 | 05 | **Stratégie & opportunités** | Choisir ses combats et ses coéquipiers, forcer les opportunités, *social skills* |
 | 06 | **Retours d'expérience** | Notre parcours réel, sans filtre, + le palmarès |
 
@@ -43,13 +43,13 @@ le concours européen des jeunes scientifiques) · un concours de l'Académie de
 
 ## Le coffre
 
-- **`coffre_pret/`** — le coffre scellé, prêt à copier à la racine d'une clé USB
+- **`coffre_pret/`**, le coffre scellé, prêt à copier à la racine d'une clé USB
   (`OUVRIR_LE_COFFRE.html`, `autorun.inf`, `coffre.ico`, `sceau/`). Contenu chiffré :
   il faut le code pour l'ouvrir. *(À re-sceller après chaque mise à jour des PDF.)*
-- **`PREPARER_LE_COFFRE.html`** — l'atelier : dépose des PDF, choisis un code, il te
+- **`PREPARER_LE_COFFRE.html`**, l'atelier : dépose des PDF, choisis un code, il te
   rend un nouveau coffre. Tout se passe dans le navigateur, rien n'est envoyé nulle part.
-- **`source/`** — la coquille du coffre (`shell.html`), l'icône, les scripts de build.
-- **`LISEZMOI.md`** — le mode d'emploi complet du coffre.
+- **`source/`**, la coquille du coffre (`shell.html`), l'icône, les scripts de build.
+- **`LISEZMOI.md`**, le mode d'emploi complet du coffre.
 
 ## Compiler la formation
 

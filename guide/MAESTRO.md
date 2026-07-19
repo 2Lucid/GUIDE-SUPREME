@@ -1,4 +1,4 @@
-# MAESTRO — le contexte à coller à l'IA
+# MAESTRO, le contexte à coller à l'IA
 
 > C'est notre arme secrète, et c'est la première chose qu'on te transmet. À chaque
 > fois que tu ouvres une conversation avec l'IA pour bosser sur un projet, tu colles
@@ -29,7 +29,7 @@ LE PROJET
 COMMENT TU M'AIDES
 - Tu mets EN FORME mes idées et mon vrai travail. Tu n'inventes jamais un fait, un
   chiffre, un partenaire ou une fonctionnalité. Si une info te manque, tu me la
-  DEMANDES — tu ne la fabriques pas. (Le vrai est plus solide que l'inventé : une
+  DEMANDES, tu ne la fabriques pas. (Le vrai est plus solide que l'inventé : une
   invention se fait démonter à la première question du jury.)
 - Tu écris pro et sobre, niveau monde du travail. Rien qui « sente l'IA » : pas de
   formules creuses, pas de structure trop lisse, pas d'emphase à rallonge. Ça doit
@@ -41,7 +41,7 @@ COMMENT TU M'AIDES
   plutôt qu'à dire.
 
 LA RÈGLE D'OR
-Le fond vient de moi — c'est mon vrai travail. Toi, tu clarifies, tu structures, tu
+Le fond vient de moi, c'est mon vrai travail. Toi, tu clarifies, tu structures, tu
 mets en forme, tu me fais réfléchir. On n'invente pas : on rend le vrai plus clair,
 plus net, plus fort.
 ```
@@ -52,11 +52,11 @@ plus net, plus fort.
 
 **Le contexte AVANT la demande.** Ne dis jamais « fais mon dossier ». Ça, ça sort de
 la bouillie générique que le jury repère à dix mètres. Dis plutôt : « voici mon projet
-en détail, voilà ce que je veux dire, à qui, dans quel ordre — mets ça en forme ». La
+en détail, voilà ce que je veux dire, à qui, dans quel ordre, mets ça en forme ». La
 qualité de ce qui sort est exactement proportionnelle au contexte que tu donnes.
 
 **Reste sur le meilleur modèle, toujours.** Le jour où un modèle plus fort sort, tu
-bascules dessus — le jour même. L'écart entre deux générations est énorme et il se voit
+bascules dessus, le jour même. L'écart entre deux générations est énorme et il se voit
 sur chaque document. Rester sur son vieux modèle « par habitude », c'est travailler dix
 fois plus lentement que le voisin sans le savoir.
 
@@ -78,15 +78,15 @@ jamais qu'un truc est « trop compliqué » : tout se résout.
 
 ## Trois prompts prêts à dégainer
 
-**Analyser la concurrence** — pour savoir sur quoi appuyer devant le jury
+**Analyser la concurrence**, pour savoir sur quoi appuyer devant le jury
 ```
 Voici mon projet : [résumé]. Voici les projets concurrents que je connais : [liste].
 Fais-moi un tableau comparatif honnête : forces et SURTOUT faiblesses de chacun, et où
 MON projet est réellement différent. Je veux savoir sur quels points appuyer devant le
-jury — sans dénigrer personne, juste en éclairant ma différence.
+jury, sans dénigrer personne, juste en éclairant ma différence.
 ```
 
-**Préparer l'oral (sans texte à réciter)** — parce que le mode robot, c'est mort
+**Préparer l'oral (sans texte à réciter)**, parce que le mode robot, c'est mort
 ```
 Aide-moi à préparer un oral NATUREL, pas un texte par cœur. Donne-moi : les 4-5 points
 de passage à ne pas oublier, une accroche, une trame de récit (problème → tension → ce
@@ -94,7 +94,7 @@ qu'on a construit → preuve), et 10 questions vicieuses que le jury peut poser 
 pistes de réponse. Je veux MAÎTRISER, pas mémoriser.
 ```
 
-**Écrire un dossier en LaTeX** — le rendu pro sans que ça sente l'IA
+**Écrire un dossier en LaTeX**, le rendu pro sans que ça sente l'IA
 ```
 Voici tout mon projet : [contexte complet]. Rédige le dossier en LaTeX, registre pro
 et sobre, compilable direct. Structure : problème, solution, preuve/mesures,
@@ -104,5 +104,4 @@ une info, laisse un [À COMPLÉTER] bien visible.
 
 ---
 
-*Fichier transmis avec le Coffre. La méthode complète est dans les modules 01 à 06 —
-celui-ci n'est que la clé pour faire tourner l'IA à plein.*
+*Fichier transmis avec le Coffre. La méthode complète est dans les modules 01 à 06, celui-ci n'est que la clé pour faire tourner l'IA à plein.*
