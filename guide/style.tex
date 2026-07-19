@@ -106,5 +106,23 @@
    HÉRITAGE DE LA CLASSE \textbullet\ DNL TECHNOLOGIE-SCIENCES \textbullet\ SECTION EUROPÉENNE}\par
   \newpage}
 
+% ---------- couverture de chronique (récit de concours) ----------
+% \chronique{NUMÉRO}{CONCOURS}{sous-titre}
+\newcommand{\chronique}[3]{%
+  \renewcommand{\moduletag}{\MakeUppercase{#2}}%
+  \thispagestyle{empty}%
+  \vspace*{18mm}%
+  {\mono\footnotesize\color{lumiere}\addfontfeature{LetterSpace=22}\MakeUppercase{Le Coffre}\hfill
+   \mono\footnotesize\color{gris}\addfontfeature{LetterSpace=14}CHRONIQUE #1}\\[4pt]
+  {\color{rule}\rule{\linewidth}{0.6pt}}\\[26mm]
+  {\display\color{encre}\fontsize{46}{48}\selectfont #2\par}%
+  \vspace{6mm}%
+  {\displaylight\color{gris}\fontsize{16}{20}\selectfont #3\par}%
+  \vfill
+  {\color{rule}\rule{\linewidth}{0.6pt}}\\[6pt]
+  {\mono\scriptsize\color{grisclair}\addfontfeature{LetterSpace=10}%
+   RÉCIT DE CONCOURS \textbullet\ HÉRITAGE DE LA CLASSE \textbullet\ PROMO 2026}\par
+  \newpage}
+
 % petite exergue en ouverture de chapitre
 \newcommand{\exergue}[1]{{\displaylight\color{lumiere}\fontsize{15}{20}\selectfont #1\par}\vspace{4pt}}
