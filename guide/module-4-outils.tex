@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\input{style}
+
+% --- petit bloc « commande » : commande en mono à gauche, rôle à droite ---
+\newcommand{\cmd}[2]{%
+  \par\vspace{3pt}%
+  \noindent\begin{minipage}[t]{0.46\linewidth}\raggedright\mono\small\color{encre}#1\end{minipage}%
+  \hfill\begin{minipage}[t]{0.50\linewidth}\raggedright\color{gris}\small #2\end{minipage}\par}
+\newtcolorbox{toolbox}[1]{enhanced, breakable, boxrule=0pt, frame hidden,
+  colback=papier, left=12pt, right=12pt, top=10pt, bottom=10pt,
+  before skip=8pt, after skip=10pt,
+  fonttitle=\mono\footnotesize\color{lumiere}\addfontfeature{LetterSpace=16},
+  title={\MakeUppercase{#1}}, attach title to upper=\par\vspace{6pt}}
+
+\begin{document}
+
+\module{04}{La boîte à outils}{Le minimum vital pour coder à deux et mettre en ligne en quelques minutes}
+
+\exergue{Ne croyez jamais que publier un site ou coder à deux est compliqué. Tout se
+résout. Voici les outils qu'on utilisait vraiment, réduits à l'essentiel.}
+
+Pas besoin de tout connaître. Deux outils suffisent pour travailler sérieusement à
+plusieurs et livrer vite : \textbf{Git\,/\,GitHub} pour coder ensemble sur le même
+projet, et \textbf{Vercel} pour mettre en ligne. Le reste, vous le demanderez à l'IA
+au fil de l'eau.
+
+\section{Git \& GitHub — coder à deux sans se marcher dessus}
+
+GitHub, c'est ce qui nous permettait, mon binôme et moi, de travailler sur le même
+projet en même temps, chacun de son côté, sans jamais écraser le travail de l'autre.
+C'est l'outil collaboratif central. Voici les seules commandes dont vous avez besoin
+au début.
+
+\begin{toolbox}{Le cycle de tous les jours}
+\cmd{git clone <url>}{Récupérer le projet sur sa machine, la première fois.}
+\cmd{git pull}{Récupérer le travail du binôme avant de commencer. \textbf{À faire en premier, toujours.}}
+\cmd{git status}{Voir ce qu'on a modifié.}
+\cmd{git add .}{Préparer tous ses changements à être enregistrés.}
+\cmd{git commit -m "ce que j'ai fait"}{Enregistrer un point de sauvegarde, avec un message clair.}
+\cmd{git push}{Envoyer son travail sur GitHub pour que le binôme l'ait.}
+\end{toolbox}
+
+\begin{toolbox}{Quand on veut travailler en parallèle}
+\cmd{git checkout -b ma-branche}{Créer une branche pour bosser sans gêner l'autre.}
+\cmd{git checkout main}{Revenir sur la branche principale.}
+\cmd{git merge ma-branche}{Fusionner son travail dans la branche principale.}
+\cmd{git log --oneline}{Voir l'historique des sauvegardes, en résumé.}
+\end{toolbox}
+
+\begin{conseil}
+Le réflexe qui évite 90\% des galères : \texttt{git pull} \emph{avant} de commencer,
+\texttt{git push} \emph{après} avoir fini. Et un message de commit qui dit vraiment
+ce que vous avez fait — votre binôme (et vous, dans deux semaines) vous remercieront.
+\end{conseil}
+
+\begin{piege}
+Le conflit de fusion (\enfr{merge conflict}{conflit de fusion}) fait peur la première
+fois : deux personnes ont modifié la même ligne. Ce n'est rien. Git vous montre les
+deux versions, vous choisissez la bonne, vous enregistrez. En cas de doute : copiez
+le message d'erreur dans l'IA, elle vous guide pas à pas.
+\end{piege}
+
+\section{Vercel — en ligne en quelques minutes}
+
+Au début, on utilisait Vercel pour mettre des sites en ligne directement depuis
+GitHub, très vite. C'est bluffant de simplicité, et c'est gratuit pour ce qu'on en
+fait.
+
+\begin{toolbox}{Déployer}
+\cmd{npm i -g vercel}{Installer l'outil Vercel, une fois.}
+\cmd{vercel}{Mettre en ligne une version de test (lien de prévisualisation).}
+\cmd{vercel --prod}{Publier la version définitive.}
+\end{toolbox}
+
+Mais le vrai confort, c'est l'automatique : sur le site de Vercel, vous
+\textbf{connectez votre dépôt GitHub une fois}. Ensuite, chaque \texttt{git push} met
+le site à jour en ligne tout seul, en quelques secondes. Vous codez, vous poussez,
+c'est en ligne. Rien à faire de plus.
+
+\subsection{Un nom de domaine, pour faire sérieux}
+
+Un projet présenté sur \texttt{mon-projet.fr} inspire plus confiance qu'un lien
+technique. Un domaine coûte une dizaine d'euros à l'année — prenez-le. Depuis les
+réglages Vercel, vous le branchez sur votre site en deux clics. Petit coût, grand
+effet sur la crédibilité devant un jury.
+
+\section{La règle d'or de la boîte à outils}
+
+Vous ne connaissez pas un outil ? Une erreur vous bloque ? Vous voulez faire un truc
+et vous ne savez pas par où commencer ? \textbf{Demandez à l'IA.} Elle trouvera
+toujours une solution — et presque toujours une solution gratuite. Aucun obstacle
+technique n'est un mur ; c'est juste une question qu'on n'a pas encore posée.
+
+\begin{aretenir}
+Deux outils, un réflexe. Git\,/\,GitHub pour coder ensemble, Vercel pour publier, et
+l'IA pour débloquer tout le reste. C'est suffisant pour porter un projet du prototype
+au concours.
+\end{aretenir}
+
+\vfill
+{\color{rule}\rule{\linewidth}{0.6pt}}\\[4pt]
+\eyebrow{Module suivant — Stratégie \& opportunités}
+
+\end{document}

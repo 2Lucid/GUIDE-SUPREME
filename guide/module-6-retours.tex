@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\input{style}
+
+% tableau simple des concours
+\newcommand{\concours}[3]{%
+  \par\vspace{4pt}%
+  \noindent\begin{minipage}[t]{0.52\linewidth}\raggedright\small\color{encre}\textbf{#1}\end{minipage}%
+  \hfill\begin{minipage}[t]{0.20\linewidth}\raggedright\mono\footnotesize\color{gris}#2\end{minipage}%
+  \hfill\begin{minipage}[t]{0.22\linewidth}\raggedleft\mono\footnotesize\color{lumiere}#3\end{minipage}%
+  \par\vspace{2pt}{\color{rule}\rule{\linewidth}{0.4pt}}}
+
+\begin{document}
+
+\module{06}{Retours d'expérience}{Notre parcours, sans filtre — ce qui a marché, ce qu'on a appris}
+
+\exergue{On vous laisse notre histoire réelle. Pas pour se vanter — pour que vous
+voyiez, concrètement, à quoi ressemble le chemin.}
+
+\section{Le projet}
+
+Tout est parti d'une envie simple : mettre une intelligence artificielle dans le
+téléphone des élèves. On a fini par la connecter à Pronote, et on a empilé les
+fonctionnalités, une à une. Au début, chacune nous prenait des jours. À la fin, avec
+les nouveaux modèles, une phrase et trente minutes suffisaient. On a vécu cette bascule
+en direct, et ça a tout changé dans notre façon de travailler.
+
+Derrière le projet, il y avait une vraie passion : 3 à 4 heures par jour, presque un
+an. On assume d'avoir énormément utilisé l'IA — mais il y a un travail énorme derrière,
+et c'est justement cette obsession qui nous a permis de connaître le projet assez bien
+pour le défendre contre n'importe quelle question.
+
+\section{L'anecdote qui vaut un module entier}
+
+Au début, notre application reposait sur un petit serveur Python, chez moi : chaque
+requête de chaque utilisateur passait par ma machine. Mon cofondateur me disait :
+« Regarde, il existe une application qui fait pareil, on devrait s'en inspirer pour
+notre architecture. » J'avais regardé vite fait, vu que c'était une autre \enfr{stack}{pile technique}, jugé ça trop compliqué, et répondu non. Pendant \emph{des mois}, on est
+restés sur le serveur Python.
+
+Un jour, on a fini par se lancer. Et ça a été une révélation : l'application marchait
+\textbf{vingt mille fois mieux}. Plus de serveur, zéro donnée stockée — exactement la
+solution qu'il nous fallait, et qui, en prime, cochait le RGPD et la souveraineté.
+
+\begin{aretenir}
+La leçon : \textbf{écoutez les avis extérieurs, surtout ceux de votre binôme, même
+quand vous les avez balayés une première fois.} Ce « non » que j'ai tenu des mois nous
+a coûté du temps. La meilleure décision du projet, c'est celle que j'avais refusée.
+\end{aretenir}
+
+\section{L'équipe, honnêtement}
+
+On était quatre sur le papier. Deux à fond — mon binôme et moi. Les deux autres n'ont
+pas vraiment travaillé. C'est une réalité qu'on ne dit pas assez : dans beaucoup
+d'équipes, l'engagement est inégal, et ça devient un sujet dès qu'il y a quelque chose
+à gagner. Si c'était à refaire, on mettrait les choses au clair bien plus tôt (voir le
+module Stratégie). Ce n'est pas une rancune — juste un conseil qu'on aurait aimé
+recevoir.
+
+\section{Ce qu'on retient, en trois lignes}
+
+\begin{itemize}
+  \item Le produit réel bat l'idée, à tous les coups.
+  \item L'IA multiplie l'effort — elle ne remplace ni la passion, ni la connaissance
+  du terrain.
+  \item Gagner n'est qu'un début. Ce qui compte, c'est ce qu'on va chercher après.
+\end{itemize}
+
+\section{Les concours}
+
+\eyebrow{À compléter avec la liste définitive}\\[6pt]
+{\small\color{gris}Voici le tableau à remplir avec tous les concours auxquels on a
+participé, leur format et le résultat. Il donne au coffre sa valeur de palmarès.}\\[10pt]
+
+{\mono\footnotesize\color{grisclair}\addfontfeature{LetterSpace=10}CONCOURS\hfill FORMAT\hfill RÉSULTAT}\\[2pt]
+{\color{rule}\rule{\linewidth}{0.6pt}}
+\concours{Science Factor}{Dossier + vote}{—}
+\concours{\textcolor{grisclair}{[à compléter]}}{—}{—}
+\concours{\textcolor{grisclair}{[à compléter]}}{—}{—}
+\concours{\textcolor{grisclair}{[à compléter]}}{—}{—}
+
+\vspace{14pt}
+\begin{conseil}
+Donne-moi la liste exacte (noms, format : dossier / oral / démo / équipe, et le
+résultat) et je remplis ce tableau proprement. C'est lui qui, ouvert dans le coffre,
+prouvera en un coup d'œil que la méthode des modules précédents \emph{marche}.
+\end{conseil}
+
+\vfill
+{\color{rule}\rule{\linewidth}{0.6pt}}\\[4pt]
+\eyebrow{Fin du livret — à vous de jouer}
+
+\end{document}

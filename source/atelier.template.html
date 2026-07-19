@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier du coffre</title>
+<style>
+:root{
+  --papier:#ECEEF1;--encre:#191C21;--gris:#6C747E;--gris-clair:#9AA1AA;
+  --refus:#C25B62;--vert:#4F7D5F;--rule:rgba(25,28,33,.13);
+  --display:"Bahnschrift","DIN Alternate","DIN Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Consolas","Menlo",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--encre);-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:74px 28px 120px}
+.eyebrow{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--rule);
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8C939C}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5.4vw,54px);line-height:1.02;margin:38px 0 0}
+.lede{margin:12px 0 0;font-family:var(--body);font-size:14px;color:var(--gris);max-width:62ch;line-height:1.55}
+h2{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);
+  font-weight:400;margin:56px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--rule);
+  display:flex;justify-content:space-between;align-items:baseline}
+h2 b{font-weight:400;color:#A2A9B2;font-variant-numeric:tabular-nums}
+
+.drop{margin:22px 0 0;border:1px dashed rgba(25,28,33,.3);border-radius:3px;padding:44px 24px;text-align:center;
+  transition:border-color .16s,background .16s;cursor:pointer}
+.drop:hover,.drop.is-over{border-color:var(--encre);background:rgba(25,28,33,.04)}
+.drop p{margin:0;font-family:var(--body);font-size:15px}
+.drop small{display:block;margin:8px 0 0;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gris-clair)}
+
+.f{display:grid;grid-template-columns:1fr 190px 74px 26px;gap:14px;align-items:center;
+  padding:9px 0;border-bottom:1px solid rgba(25,28,33,.07)}
+.f input{border:0;background:transparent;outline:none;width:100%;padding:6px 0;color:var(--encre)}
+.f .t{font-family:var(--body);font-size:15px}
+.f .m{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--gris)}
+.f input:focus{box-shadow:0 1px 0 var(--encre)}
+.f .o{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gris-clair);text-align:right;
+  font-variant-numeric:tabular-nums}
+.f .x{border:0;background:none;cursor:pointer;color:var(--gris-clair);font-size:16px;line-height:1;padding:4px;
+  border-radius:2px;transition:color .15s}
+.f .x:hover{color:var(--refus)}
+.f .x:focus-visible,.drop:focus-visible{outline:2px solid var(--encre);outline-offset:2px}
+
+.field{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;
+  padding:4px 0;border-bottom:1px solid rgba(25,28,33,.07);transition:border-color .16s}
+.field:focus-within{border-bottom-color:var(--encre)}
+.field label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.field input{border:0;background:transparent;outline:none;width:100%;padding:11px 0;
+  font-family:var(--body);font-size:15px;color:var(--encre)}
+#code{font-family:var(--display);font-size:26px;letter-spacing:.14em}
+.force{margin:14px 0 0;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--gris);line-height:1.7}
+.force b{font-weight:400;color:var(--encre)}
+.force[data-n="0"] b,.force[data-n="1"] b{color:var(--refus)}
+.force[data-n="3"] b{color:var(--vert)}
+
+.seal{margin:52px 0 0;width:100%;padding:19px;border:0;border-radius:3px;background:var(--encre);color:var(--papier);
+  font-family:var(--display);font-size:21px;letter-spacing:.05em;cursor:pointer;transition:opacity .16s}
+.seal:disabled{opacity:.28;cursor:default}
+.seal:focus-visible{outline:2px solid var(--encre);outline-offset:3px}
+.log{margin:18px 0 0;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--gris);min-height:1.2em;text-align:center}
+.log.ko{color:var(--refus)}
+.note{margin:52px 0 0;padding-top:22px;border-top:1px solid var(--rule);
+  font-family:var(--body);font-size:13px;color:var(--gris);line-height:1.65}
+.note code{font-family:var(--mono);font-size:12px;background:rgba(25,28,33,.06);padding:2px 5px;border-radius:2px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow"><span>Coffre · Atelier</span><span>Hors ligne</span></div>
+  <h1>Sceller le coffre</h1>
+  <p class="lede">Cette page reste sur ta machine, elle ne va pas sur la clé. Elle chiffre tes PDF en AES-256-GCM
+    dans ton navigateur et te rend le coffre fini. Rien n'est envoyé nulle part.</p>
+
+  <h2><span>Documents</span><b id="n">00</b></h2>
+  <div class="drop" id="drop" tabindex="0" role="button">
+    <p>Dépose tes PDF ici</p>
+    <small>ou clique pour parcourir</small>
+  </div>
+  <div id="files"></div>
+  <datalist id="mats"></datalist>
+
+  <h2><span>Le coffre</span></h2>
+  <div class="field"><label for="titre">Titre</label><input id="titre" value="Archives de terminale"></div>
+  <div class="field"><label for="promo">Promotion</label><input id="promo" value="Promo 2026"></div>
+  <div class="field"><label for="par">Transmis par</label><input id="par" value="Clément Bellet-Odent"></div>
+
+  <h2><span>Le code</span></h2>
+  <div class="field"><label for="code">Code</label><input id="code" value="2026" maxlength="24" autocomplete="off" spellcheck="false"></div>
+  <div class="field"><label for="indice">Indice affiché</label><input id="indice" value="Indice : l'année du bac."></div>
+  <p class="force" id="force" data-n="0"></p>
+
+  <button class="seal" id="seal" type="button" disabled>Sceller le coffre</button>
+  <p class="log" id="log"></p>
+
+  <p class="note">Le zip contient <code>OUVRIR_LE_COFFRE.html</code>, <code>autorun.inf</code>, <code>coffre.ico</code>
+    et un dossier <code>sceau/</code>. Copie les quatre à la racine de la clé. Le dossier
+    <code>sceau/</code> ne contient que du chiffré : ouvert dans un éditeur, il ne donne rien.
+    Pour changer le code ou ajouter un document, reviens ici et scelle un nouveau coffre.</p>
+</div>
+
+<script>
+const SHELL = "__SHELL_B64__";
+const ICO   = "__ICO_B64__";
+const TOURS = 1000000;
+const VITESSE = 10000;   // suppositions par seconde, un GPU haut de gamme contre PBKDF2 a 1M tours
+
+const $ = id => document.getElementById(id);
+let docs = [];
+
+/* ---------- outils ---------- */
+function deB64(s){
+  const bin = atob(s), u = new Uint8Array(bin.length);
+  for (let i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+function enB64(u8){
+  let s = '', N = 0x8000;
+  for (let i=0;i<u8.length;i+=N) s += String.fromCharCode.apply(null, u8.subarray(i, i+N));
+  return btoa(s);
+}
+function poids(o){
+  if (o < 1024) return o + " o";
+  if (o < 1048576) return (o/1024).toFixed(0) + " Ko";
+  return (o/1048576).toFixed(1).replace('.',',') + " Mo";
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const souffle = () => new Promise(r => setTimeout(r, 0));
+
+/* ---------- zip, methode « stocke » : les PDF sont deja compresses ---------- */
+const CRCT = (() => {
+  const t = new Uint32Array(256);
+  for (let n=0;n<256;n++){ let c=n; for (let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; }
+  return t;
+})();
+function crc32(u8){
+  let c = 0xFFFFFFFF;
+  for (let i=0;i<u8.length;i++) c = CRCT[(c ^ u8[i]) & 0xFF] ^ (c>>>8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function zip(entries){
+  const enc = new TextEncoder(), corps = [], central = [], d = new Date();
+  const heure = (d.getHours()<<11) | (d.getMinutes()<<5) | (d.getSeconds()>>1);
+  const date  = ((d.getFullYear()-1980)<<9) | ((d.getMonth()+1)<<5) | d.getDate();
+  let pos = 0;
+  for (const e of entries){
+    const nom = enc.encode(e.name), crc = crc32(e.data), n = e.data.length;
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true);
+    lh.setUint16(8,0,true); lh.setUint16(10,heure,true); lh.setUint16(12,date,true);
+    lh.setUint32(14,crc,true); lh.setUint32(18,n,true); lh.setUint32(22,n,true);
+    lh.setUint16(26,nom.length,true); lh.setUint16(28,0,true);
+    corps.push(new Uint8Array(lh.buffer), nom, e.data);
+
+    const cd = new DataView(new ArrayBuffer(46));
+    cd.setUint32(0,0x02014b50,true); cd.setUint16(4,20,true); cd.setUint16(6,20,true);
+    cd.setUint16(8,0x0800,true); cd.setUint16(10,0,true); cd.setUint16(12,heure,true);
+    cd.setUint16(14,date,true); cd.setUint32(16,crc,true); cd.setUint32(20,n,true);
+    cd.setUint32(24,n,true); cd.setUint16(28,nom.length,true); cd.setUint32(42,pos,true);
+    central.push(new Uint8Array(cd.buffer), nom);
+    pos += 30 + nom.length + n;
+  }
+  const taille = central.reduce((a,b) => a + b.length, 0);
+  const eo = new DataView(new ArrayBuffer(22));
+  eo.setUint32(0,0x06054b50,true); eo.setUint16(8,entries.length,true); eo.setUint16(10,entries.length,true);
+  eo.setUint32(12,taille,true); eo.setUint32(16,pos,true);
+  return new Blob([...corps, ...central, new Uint8Array(eo.buffer)], {type:'application/zip'});
+}
+
+/* ---------- la table des documents ---------- */
+$('drop').addEventListener('click', () => {
+  const i = document.createElement('input');
+  i.type = 'file'; i.multiple = true; i.accept = 'application/pdf,.pdf';
+  i.onchange = () => ajoute([...i.files]);
+  i.click();
+});
+$('drop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('drop').click(); } });
+$('drop').addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('is-over'); });
+$('drop').addEventListener('dragleave', () => $('drop').classList.remove('is-over'));
+$('drop').addEventListener('drop', e => {
+  e.preventDefault(); $('drop').classList.remove('is-over');
+  ajoute([...e.dataTransfer.files]);
+});
+
+function ajoute(fichiers){
+  for (const f of fichiers){
+    if (!/\.pdf$/i.test(f.name)) continue;
+    const t = f.name.replace(/\.pdf$/i,'').replace(/[-_]+/g,' ').trim();
+    docs.push({ file: f, titre: t.charAt(0).toUpperCase() + t.slice(1), matiere: "" });
+  }
+  dessine();
+}
+
+function dessine(){
+  $('n').textContent = String(docs.length).padStart(2,'0');
+  $('files').innerHTML = docs.map((d,i) => `
+    <div class="f">
+      <input class="t" data-i="${i}" data-k="titre" value="${esc(d.titre)}" aria-label="Titre du document">
+      <input class="m" data-i="${i}" data-k="matiere" list="mats" value="${esc(d.matiere)}" placeholder="Matière" aria-label="Matière">
+      <span class="o">${poids(d.file.size)}</span>
+      <button class="x" data-r="${i}" type="button" aria-label="Retirer">×</button>
+    </div>`).join('');
+  $('files').querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('input', e => {
+      docs[+e.target.dataset.i][e.target.dataset.k] = e.target.value;
+      if (e.target.dataset.k === 'matiere') listeMatieres();
+      jauge();
+    });
+  });
+  $('files').querySelectorAll('.x').forEach(b => {
+    b.addEventListener('click', e => { docs.splice(+e.target.dataset.r, 1); dessine(); });
+  });
+  listeMatieres();
+  jauge();
+}
+function listeMatieres(){
+  const vues = [...new Set(docs.map(d => d.matiere.trim()).filter(Boolean))];
+  $('mats').innerHTML = vues.map(m => `<option value="${esc(m)}">`).join('');
+}
+
+/* ---------- la jauge de force ---------- */
+function duree(s){
+  if (s < 1) return "moins d'une seconde";
+  if (s < 60) return Math.round(s) + " secondes";
+  if (s < 3600) return Math.round(s/60) + " minutes";
+  if (s < 86400) return Math.round(s/3600) + " heures";
+  if (s < 31557600) return Math.round(s/86400) + " jours";
+  const a = s/31557600;
+  if (a < 1e3) return Math.round(a) + " ans";
+  if (a < 1e6) return Math.round(a/1e3) + " mille ans";
+  if (a < 1e9) return Math.round(a/1e6) + " millions d'années";
+  return "plus longtemps que l'âge de l'univers";
+}
+function jauge(){
+  const c = $('code').value.toUpperCase().replace(/[^0-9A-Z]/g,'');
+  $('code').value = c;
+  let jeu = 0;
+  if (/[0-9]/.test(c)) jeu += 10;
+  if (/[A-Z]/.test(c)) jeu += 26;
+  const combis = c.length ? Math.pow(jeu, c.length) : 0;
+  const s = combis / 2 / VITESSE;
+  let n = 0, mot = "Théâtre";
+  if (s > 3600)  { n = 1; mot = "Faible"; }
+  if (s > 3.15e7){ n = 2; mot = "Solide"; }
+  if (s > 3.15e11){ n = 3; mot = "Incassable"; }
+  const f = $('force');
+  f.dataset.n = n;
+  if (!c.length){ f.innerHTML = "Aucun code."; }
+  else f.innerHTML = `<b>${mot}</b> · ${c.length} caractères, jeu de ${jeu} · un GPU épuise les combinaisons en ${duree(s)}`;
+
+  const manque = [];
+  if (!docs.length) manque.push("dépose au moins un PDF");
+  else if (!docs.every(d => d.matiere.trim())) manque.push("il manque une matière");
+  if (c.length < 3) manque.push("le code fait moins de 3 caractères");
+  $('seal').disabled = manque.length > 0;
+  $('log').classList.remove('ko');
+  $('log').textContent = manque.join(" · ");
+}
+$('code').addEventListener('input', jauge);
+
+/* ---------- sceller ---------- */
+async function cle(mdp, sel){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(mdp), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name:'PBKDF2', salt: sel, iterations: TOURS, hash:'SHA-256' },
+    base, { name:'AES-GCM', length:256 }, false, ['encrypt']
+  );
+}
+async function scelle(k, octets){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name:'AES-GCM', iv }, k, octets));
+  const out = new Uint8Array(12 + ct.length);
+  out.set(iv, 0); out.set(ct, 12);
+  return out;
+}
+
+$('seal').addEventListener('click', async () => {
+  const btn = $('seal'), log = $('log');
+  btn.disabled = true; log.classList.remove('ko');
+  try {
+    log.textContent = "Dérivation de la clé…";
+    await souffle();
+    const sel = crypto.getRandomValues(new Uint8Array(16));
+    const k = await cle($('code').value.toUpperCase(), sel);
+
+    const entrees = [], manifeste = { titre: $('titre').value, transmisPar: $('par').value, docs: [] };
+    for (let i = 0; i < docs.length; i++){
+      const d = docs[i];
+      log.textContent = `Chiffrement ${i+1} sur ${docs.length} · ${d.titre}`;
+      await souffle();
+      const id = 'd' + String(i+1).padStart(3,'0');
+      const brut = new Uint8Array(await d.file.arrayBuffer());
+      const paquet = await scelle(k, brut);
+      entrees.push({ name: `sceau/${id}.js`,
+                     data: new TextEncoder().encode(`COFFRE_PUSH("${id}","${enB64(paquet)}");`) });
+      manifeste.docs.push({ id, titre: d.titre, matiere: d.matiere.trim(), taille: brut.byteLength });
+    }
+
+    log.textContent = "Scellement du manifeste…";
+    await souffle();
+    const mp = await scelle(k, new TextEncoder().encode(JSON.stringify(manifeste)));
+    const SEL = {
+      sel: enB64(sel), tours: TOURS,
+      iv: enB64(mp.slice(0,12)), manifeste: enB64(mp.slice(12)),
+      promo: $('promo').value, indice: $('indice').value,
+      taille: $('code').value.length
+    };
+
+    const shell = new TextDecoder().decode(deB64(SHELL))
+      .replace(/const SEL = .*?; \/\/__SEL__/, () => 'const SEL = ' + JSON.stringify(SEL) + '; //__SEL__');
+
+    entrees.unshift(
+      { name: 'OUVRIR_LE_COFFRE.html', data: new TextEncoder().encode(shell) },
+      { name: 'autorun.inf', data: new TextEncoder().encode("[autorun]\r\nicon=coffre.ico\r\nlabel=COFFRE\r\n") },
+      { name: 'coffre.ico', data: deB64(ICO) }
+    );
+
+    log.textContent = "Assemblage du zip…";
+    await souffle();
+    const url = URL.createObjectURL(zip(entrees));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'coffre.zip'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    log.textContent = `Coffre scellé · ${docs.length} documents · code de ${$('code').value.length} caractères`;
+  } catch (err) {
+    log.classList.add('ko');
+    log.textContent = "Échec : " + err.message;
+  }
+  btn.disabled = false;
+});
+
+if (!crypto.subtle) {
+  $('log').classList.add('ko');
+  $('log').textContent = "Ce navigateur ne donne pas accès au chiffrement. Ouvre cette page dans Chrome, Edge ou Firefox.";
+}
+jauge();
+</script>
+</body>
+</html>

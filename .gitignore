@@ -1,0 +1,6 @@
+# Intermédiaires LaTeX
+guide/build/*.aux
+guide/build/*.log
+guide/build/*.out
+guide/build/*.synctex.gz
+.DS_Store

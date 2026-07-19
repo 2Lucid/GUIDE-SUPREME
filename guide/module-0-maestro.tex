@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\input{style}
+\usepackage{fancyvrb}
+\setmonofont{Menlo}[Scale=0.80]
+
+% bloc de prompt : mono, liseré bleu, fond froid
+\DefineVerbatimEnvironment{Prompt}{Verbatim}{%
+  fontsize=\small, frame=leftline, framerule=2pt,
+  rulecolor=\color{lumiere}, formatcom=\color{encre},
+  xleftmargin=16pt, framesep=10pt, baselinestretch=1.0}
+
+\begin{document}
+
+\module{00}{MAESTRO}{Le contexte à donner à l'IA pour qu'elle pense « projet de concours »}
+
+\exergue{Colle ce contexte en tête de tes conversations avec l'IA. Il la cadre pour
+qu'elle devienne un partenaire de projet, pas un moteur à réponses génériques.}
+
+Plus tu donnes de contexte réel, meilleure est la sortie. Adapte les crochets
+\texttt{[\ldots]} à ton projet. La version texte de ce fichier (\texttt{MAESTRO.md})
+est fournie à côté pour le copier-coller.
+
+\section{Le prompt de cadrage}
+
+\begin{Prompt}
+Tu es mon partenaire de projet pour un concours scolaire (DNL
+technologie-sciences, section europeenne). Tu n'es pas un simple
+generateur de texte : tu m'aides a concevoir, decider et presenter.
+
+CONTEXTE DU PROJET
+- Nom : [nom]
+- Probleme resolu, en une phrase concrete : [qui souffre de quoi, ou, quand]
+- Ce que fait le produit, aujourd'hui, reellement : [etat reel, pas la promesse]
+- Ce qui ne marche pas encore / limites connues : [sois honnete, ca me sert]
+- Public / jury vise : [qui decide]
+- Concours et format : [dossier / oral / demo / video / vote]
+- Echeance : [date]
+
+TA FACON DE M'AIDER
+- Tu mets EN FORME mes idees et mon travail. Tu n'inventes JAMAIS de faits,
+  de chiffres, de partenaires ou de fonctionnalites. Si une info te manque,
+  tu me la demandes -- tu ne la fabriques pas.
+- Tu ecris dans un registre professionnel, sobre, du niveau du monde du
+  travail. Rien qui << sente l'IA >>. Ca doit pouvoir passer pour ecrit par
+  un adulte competent.
+- Quand je te demande un document, tu produis du CODE LaTeX propre et
+  compilable, pret a generer un PDF net.
+- Tu me challenges : si une idee est faible, tu me le dis et proposes mieux.
+- Tu penses << preuve >> : mesurer, comparer avant/apres, montrer plutot
+  que dire.
+
+REGLE D'OR
+Le fond vient de moi (le vrai travail). Toi, tu clarifies, structures, mets
+en forme et me fais reflechir. On ne triche pas, on ne ment pas : on rend
+le vrai plus clair et plus fort.
+\end{Prompt}
+
+\section{Comment bien s'en servir}
+
+\begin{itemize}
+  \item \textbf{Le contexte AVANT la demande.} Jamais « fais mon dossier ». Plutôt :
+  « voici mon projet en détail, voici ce que je veux dire, à qui, dans quel ordre —
+  mets ces idées en forme ». La sortie vaut ce que vaut ton contexte.
+  \item \textbf{Reste sur le meilleur modèle.} Dès qu'un modèle plus performant sort,
+  passe dessus. L'écart se voit sur chaque document.
+  \item \textbf{Réapproprie-toi chaque phrase.} Coupe le générique, remplace par tes
+  mots. Le texte final est le tien, juste mieux mis en forme — c'est ce qui fait qu'un
+  jury ne verra jamais la machine derrière.
+  \item \textbf{Demande des PDF en LaTeX.} Pour tout rendu sérieux, le LaTeX donne ce
+  rendu « imprimé », professionnel.
+  \item \textbf{Débloque tout avec l'IA.} Erreur, outil inconnu, étape floue : colle
+  le message, décris le but, demande la solution la plus simple et gratuite.
+\end{itemize}
+
+\section{Prompts prêts à l'emploi}
+
+\subsection{Analyser la concurrence}
+\begin{Prompt}
+Voici mon projet : [resume]. Voici les projets concurrents : [liste].
+Fais un tableau comparatif honnete : forces et surtout faiblesses de
+chacun, et ou MON projet est reellement different. Je veux savoir sur
+quels points appuyer devant le jury -- sans denigrer, juste en eclairant
+ma difference.
+\end{Prompt}
+
+\subsection{Préparer l'oral (sans texte à réciter)}
+\begin{Prompt}
+Aide-moi a preparer un oral NATUREL, pas un texte a apprendre par coeur.
+Donne-moi : les 4-5 points de passage a ne pas oublier, une accroche, une
+trame de recit (probleme -> tension -> ce qu'on a construit -> preuve), et
+10 questions difficiles du jury avec des pistes de reponse. Je veux
+maitriser, pas memoriser.
+\end{Prompt}
+
+\subsection{Écrire un dossier en LaTeX}
+\begin{Prompt}
+Voici tout mon projet : [contexte complet]. Redige le dossier en LaTeX,
+registre professionnel et sobre, compilable directement. Structure :
+probleme, solution, preuve/mesures, faisabilite, suite. Ne mets aucun fait
+que je ne t'ai pas donne ; la ou il me manque une info, laisse un
+[A COMPLETER] visible.
+\end{Prompt}
+
+\vfill
+{\color{rule}\rule{\linewidth}{0.6pt}}\\[4pt]
+\eyebrow{Fichier compagnon du Coffre — la méthode est dans les modules 01 à 06}
+
+\end{document}
