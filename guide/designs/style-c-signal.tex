@@ -1,0 +1,147 @@
+% =====================================================================
+% style.tex, identité visuelle partagée des modules du Coffre
+% PROPOSITION C « Signal » : suisse international, rouge signal, noir franc
+% Compilé avec tectonic (moteur XeTeX). Polices système macOS.
+% =====================================================================
+\usepackage{fontspec}
+\usepackage[a4paper,margin=24mm,top=27mm,bottom=26mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage[french]{babel}
+\usepackage{hyperref}
+
+% ---------- palette (noir, rouge signal, gris) ----------
+\definecolor{encre}{HTML}{111417}     % texte
+\definecolor{graphite}{HTML}{111417}  % noir franc
+\definecolor{cadre}{HTML}{E9E9E6}     % gris très clair (chiffre fantôme)
+\definecolor{acier}{HTML}{7A7E85}     % gris moyen
+\definecolor{gris}{HTML}{5F6368}      % gris secondaire
+\definecolor{grisclair}{HTML}{9AA0A6} % gris clair
+\definecolor{papier}{HTML}{F2F2F0}    % fond de bloc
+\definecolor{rule}{HTML}{D9D9D6}      % filets
+\definecolor{lumiere}{HTML}{E8391D}   % rouge signal (accent)
+\definecolor{lueur}{HTML}{FDE3DC}     % rouge pâle
+\definecolor{refus}{HTML}{16191D}     % noir (pièges)
+\definecolor{vert}{HTML}{3D5568}      % ardoise (bonnes pratiques)
+
+% ---------- polices ----------
+\setmainfont{Helvetica Neue}[
+  UprightFont = *, BoldFont = * Bold,
+  ItalicFont = * Italic, BoldItalicFont = * Bold Italic ]
+\newfontfamily\display{Helvetica Neue}[UprightFont = * Bold, BoldFont = * Condensed Black]
+\newfontfamily\displayheavy{Helvetica Neue}[UprightFont = * Condensed Black]
+\newfontfamily\displaylight{Helvetica Neue}[UprightFont = * Light]
+\newfontfamily\mono{Menlo}[Scale = 0.84]
+
+\hypersetup{colorlinks=true, linkcolor=lumiere, urlcolor=lumiere, pdfborder={0 0 0}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.08}
+\frenchspacing
+
+% ---------- titres ----------
+\titleformat{\section}
+  {\color{encre}\titlerule[1.8pt]\vspace{7pt}\display\fontsize{16.5}{20}\selectfont}
+  {{\displayheavy\color{lumiere}\fontsize{16.5}{20}\selectfont\thesection}\hspace{0.75em}}{0pt}
+  {\MakeUppercase}
+\titlespacing*{\section}{0pt}{24pt}{9pt}
+
+\titleformat{\subsection}
+  {\display\color{encre}\fontsize{13.5}{16}\selectfont}
+  {{\color{lumiere}\rule[0.5pt]{6pt}{6pt}}\hspace{0.6em}}{0pt}{}
+\titlespacing*{\subsection}{0pt}{15pt}{4pt}
+
+% eyebrow mono, majuscules espacées
+\newcommand{\eyebrow}[1]{{\mono\footnotesize\color{gris}\addfontfeature{LetterSpace=14}\MakeUppercase{#1}}}
+
+% ---------- listes ----------
+\setlist[itemize]{leftmargin=1.3em, itemsep=3pt, topsep=3pt,
+  label=\textcolor{lumiere}{\rule[0.14em]{0.4em}{0.4em}}}
+\setlist[enumerate]{leftmargin=1.7em, itemsep=3pt, topsep=3pt,
+  label=\displayheavy\color{lumiere}\small\arabic*}
+
+% ---------- en-tête / pied ----------
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\makeatletter
+\renewcommand{\footrule}{\vskip-\footruleskip\vskip-\footrulewidth
+  {\color{encre}\hrule\@width\headwidth\@height\footrulewidth}\vskip\footruleskip}
+\makeatother
+\newcommand{\moduletag}{}
+\fancyfoot[L]{\mono\scriptsize\color{encre}\addfontfeature{LetterSpace=12}\MakeUppercase{Le Coffre}}
+\fancyfoot[C]{\mono\scriptsize\color{grisclair}\moduletag}
+\fancyfoot[R]{\displayheavy\small\color{lumiere}\thepage}
+
+% ---------- blocs d'appel (callouts) : onglet plein, fond gris ----------
+\newtcolorbox{callout}[2]{
+  enhanced, breakable, boxrule=0pt, frame hidden,
+  colback=papier,
+  left=12pt, right=12pt, top=10pt, bottom=11pt,
+  before skip=12pt, after skip=12pt,
+  coltitle=#1,
+  title={\colorbox{#1}{\color{white}\mono\scriptsize\addfontfeature{LetterSpace=14}\MakeUppercase{\,#2\,}}},
+  attach title to upper=\par\vspace{5pt} }
+
+\newenvironment{conseil}{\begin{callout}{lumiere}{Le conseil}}{\end{callout}}
+\newenvironment{piege}{\begin{callout}{refus}{Piège classique}}{\end{callout}}
+\newenvironment{aretenir}{\begin{callout}{vert}{À retenir}}{\end{callout}}
+
+% ---------- glossaire bilingue (DNL anglais) ----------
+\newcommand{\enfr}[2]{{\itshape #1}\,\textcolor{gris}{\mono\footnotesize(#2)}}
+
+% ---------- couvertures : affiche suisse ----------
+% \lecouv{NUMÉRO}{LABEL}{TITRE}{sous-titre}{métadonnées}
+\newcommand{\lecouv}[5]{%
+  \renewcommand{\moduletag}{\MakeUppercase{#3}}%
+  \thispagestyle{empty}%
+  \begingroup\setlength{\parskip}{0pt}%
+  \begin{tikzpicture}[remember picture, overlay]
+    % bandeau noir pleine largeur
+    \fill[encre] (current page.north west) rectangle ([yshift=-16mm]current page.north east);
+    \node[anchor=west, inner sep=0] at ([xshift=16mm,yshift=-8mm]current page.north west)
+      {\mono\footnotesize\color{white}\addfontfeature{LetterSpace=24}\MakeUppercase{Le Coffre}};
+    \node[anchor=east, inner sep=0] at ([xshift=-16mm,yshift=-8mm]current page.north east)
+      {\mono\footnotesize\color{lumiere}\addfontfeature{LetterSpace=16}#2 #1};
+    % chiffre géant rouge
+    \node[anchor=north west, inner sep=0] at ([xshift=13mm,yshift=-30mm]current page.north west)
+      {\displayheavy\fontsize{200}{200}\selectfont\color{lumiere}#1};
+    % titre + sous-titre
+    \node[anchor=south west, inner sep=0, text width=164mm, align=flush left]
+      at ([xshift=16mm,yshift=92mm]current page.south west)
+      {\displayheavy\fontsize{42}{45}\selectfont\color{encre}\MakeUppercase{#3}\par};
+    \node[anchor=north west, inner sep=0, text width=150mm, align=flush left]
+      at ([xshift=16mm,yshift=86mm]current page.south west)
+      {\displaylight\fontsize{15.5}{20}\selectfont\color{gris}#4\par};
+    % carré signal
+    \fill[lumiere] ([xshift=-16mm,yshift=24mm]current page.south east) rectangle
+      ([xshift=-24mm,yshift=32mm]current page.south east);
+    % filet bas + métadonnées
+    \draw[encre, line width=1.2pt]
+      ([xshift=16mm,yshift=22mm]current page.south west) -- ([xshift=-16mm,yshift=22mm]current page.south east);
+    \node[anchor=north west, inner sep=0] at ([xshift=16mm,yshift=18.5mm]current page.south west)
+      {\mono\scriptsize\color{encre}\addfontfeature{LetterSpace=10}#5};
+  \end{tikzpicture}%
+  \endgroup
+  \null\newpage}
+
+% \module{NUMÉRO}{TITRE}{sous-titre}
+\newcommand{\module}[3]{%
+  \lecouv{#1}{MODULE}{#2}{#3}{HÉRITAGE DE LA CLASSE \textbullet\ DNL TECHNOLOGIE-SCIENCES \textbullet\ SECTION EUROPÉENNE}}
+
+% \chronique{NUMÉRO}{CONCOURS}{sous-titre}
+\newcommand{\chronique}[3]{%
+  \lecouv{#1}{CHRONIQUE}{#2}{#3}{RÉCIT DE CONCOURS \textbullet\ HÉRITAGE DE LA CLASSE \textbullet\ PROMO 2026}}
+
+% petite exergue en ouverture de chapitre
+\newcommand{\exergue}[1]{%
+\begin{tcolorbox}[blanker, breakable, borderline west={3pt}{0pt}{lumiere},
+  left=12pt, top=1pt, bottom=1pt, before skip=4pt, after skip=12pt]
+{\displaylight\color{encre}\fontsize{15}{20}\selectfont #1\par}
+\end{tcolorbox}}

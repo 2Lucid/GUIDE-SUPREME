@@ -6,7 +6,7 @@
 > elle pense « projet de concours », elle te challenge, elle met en forme ton vrai
 > travail au lieu d'inventer à ta place. Adapte les crochets `[…]` à ton projet.
 > Plus tu lui donnes de vrai contexte, plus ce qui sort est bon. C'est aussi bête
-> que ça, et personne ne le fait.
+> que ça, et presque personne ne prend le temps de le faire.
 
 ---
 
@@ -55,6 +55,10 @@ la bouillie générique que le jury repère à dix mètres. Dis plutôt : « voi
 en détail, voilà ce que je veux dire, à qui, dans quel ordre, mets ça en forme ». La
 qualité de ce qui sort est exactement proportionnelle au contexte que tu donnes.
 
+**Ton plan d'abord, sa rédaction ensuite.** Pour un dossier, pose d'abord ta structure
+à la main : les parties, l'ordre, ce que tu veux dire. Puis seulement l'IA rédige et met
+en forme. Lâchée sans plan, elle s'éparpille très vite ; tenue par le tien, elle excelle.
+
 **Reste sur le meilleur modèle, toujours.** Le jour où un modèle plus fort sort, tu
 bascules dessus, le jour même. L'écart entre deux générations est énorme et il se voit
 sur chaque document. Rester sur son vieux modèle « par habitude », c'est travailler dix
@@ -76,7 +80,7 @@ jamais qu'un truc est « trop compliqué » : tout se résout.
 
 ---
 
-## Trois prompts prêts à dégainer
+## Cinq prompts prêts à dégainer
 
 **Analyser la concurrence**, pour savoir sur quoi appuyer devant le jury
 ```
@@ -100,6 +104,23 @@ Voici tout mon projet : [contexte complet]. Rédige le dossier en LaTeX, registr
 et sobre, compilable direct. Structure : problème, solution, preuve/mesures,
 faisabilité, suite. Ne mets aucun fait que je ne t'ai pas donné ; là où il me manque
 une info, laisse un [À COMPLÉTER] bien visible.
+```
+
+**Défricher l'état de l'art**, pour situer ton idée et prouver qu'elle est neuve
+```
+Voici mon sujet : [sujet]. Fais-moi un état de l'art accessible : qu'est-ce qui existe
+déjà (produits, recherches, projets scolaires), qu'est-ce qui marche, qu'est-ce qui
+manque, et en quoi mon idée est réellement nouvelle. Distingue bien ce qui est sûr de
+ce qui est incertain : je vérifierai tout avant de le citer dans mon dossier.
+```
+
+**Storyboarder la vidéo du concours**, parce qu'elle pèse souvent plus lourd qu'on croit
+```
+Ma vidéo de concours : [durée] pour [concours], le produit en est là : [état réel].
+Fais-moi un storyboard plan par plan : ce qu'on voit à l'écran (le produit en action
+d'abord), ce qu'on dit en voix naturelle (pas un texte récité), et où placer la preuve
+(mesure, avant/après, démo). Rappelle-moi les règles de tournage simples qui font pro :
+le son d'abord, la lumière ensuite, le montage sobre en dernier.
 ```
 
 ---

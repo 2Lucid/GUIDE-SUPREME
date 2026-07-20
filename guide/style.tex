@@ -1,11 +1,13 @@
 % =====================================================================
 % style.tex, identité visuelle partagée des modules du Coffre
+% Design « Pleine encre » : couvertures nuit, la façade du coffre
 % Compilé avec tectonic (moteur XeTeX). Polices système macOS.
 % \input{style} en tête de chaque module, puis \module{...}{...}{...}
 % =====================================================================
 \usepackage{fontspec}
-\usepackage[a4paper,margin=26mm,top=28mm,bottom=26mm]{geometry}
+\usepackage[a4paper,margin=25mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{xcolor}
+\usepackage{tikz}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage[most]{tcolorbox}
@@ -15,114 +17,149 @@
 \usepackage[french]{babel}
 \usepackage{hyperref}
 
-% ---------- palette (dérivée du coffre) ----------
-\definecolor{encre}{HTML}{191C21} % texte
-\definecolor{graphite}{HTML}{17191D} % noir profond
-\definecolor{acier}{HTML}{737B85} % gris moyen
-\definecolor{gris}{HTML}{6C747E} % gris secondaire
+% ---------- palette (la façade du coffre) ----------
+\definecolor{encre}{HTML}{15181D}     % texte
+\definecolor{graphite}{HTML}{14171C}  % nuit des couvertures
+\definecolor{cadre}{HTML}{262D37}     % acier sombre (chiffre géant)
+\definecolor{acier}{HTML}{737B85}     % gris moyen
+\definecolor{gris}{HTML}{5D6570}      % gris secondaire
 \definecolor{grisclair}{HTML}{9AA1AA} % gris clair
-\definecolor{papier}{HTML}{ECEEF1} % fond froid
-\definecolor{rule}{HTML}{D4D8DE} % filets
-\definecolor{lumiere}{HTML}{33587D} % bleu acier (accent lisible sur blanc)
-\definecolor{lueur}{HTML}{D6E7FA} % bleu pâle (fonds de bloc)
-\definecolor{refus}{HTML}{B0555C} % rouge (pièges)
-\definecolor{vert}{HTML}{45735A} % vert (bonnes pratiques)
+\definecolor{papier}{HTML}{EEF0F3}    % fond froid
+\definecolor{rule}{HTML}{D4D8DE}      % filets
+\definecolor{lumiere}{HTML}{2E5E8F}   % bleu acier
+\definecolor{lueur}{HTML}{D6E7FA}     % la lueur du coffre
+\definecolor{refus}{HTML}{A84A52}     % rouge (pièges)
+\definecolor{vert}{HTML}{3F7059}      % vert (bonnes pratiques)
 
-% ---------- polices (mêmes familles que le coffre) ----------
-\setmainfont{Helvetica Neue}[
-  UprightFont = * Light, BoldFont = * Medium,
-  ItalicFont = * Light Italic, BoldItalicFont = * Medium Italic ]
-\newfontfamily\display{Avenir Next Condensed}[UprightFont = * Medium, BoldFont = * Demi Bold]
-\newfontfamily\displaylight{Avenir Next Condensed}[UprightFont = * Regular]
-\newfontfamily\mono{Menlo}[Scale = 0.86]
+% ---------- polices ----------
+\setmainfont{Avenir Next}[
+  UprightFont = * Regular, BoldFont = * Demi Bold,
+  ItalicFont = * Italic, BoldItalicFont = * Demi Bold Italic ]
+\newfontfamily\display{Avenir Next Condensed}[UprightFont = * Demi Bold, BoldFont = * Heavy]
+\newfontfamily\displayheavy{Avenir Next Condensed}[UprightFont = * Heavy]
+\newfontfamily\displaylight{Avenir Next Condensed}[UprightFont = * Medium]
+% mono via \setmonofont : pas de ligatures TeX, les -- restent des --
+\setmonofont{Menlo}[Scale = 0.84]
+\newcommand{\mono}{\ttfamily}
 
 \hypersetup{colorlinks=true, linkcolor=lumiere, urlcolor=lumiere, pdfborder={0 0 0}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
-\linespread{1.06}
+\linespread{1.07}
 \frenchspacing
 
 % ---------- titres ----------
+\newcommand{\secsquare}[1]{%
+  \tikz[baseline=(n.base)]{\node[fill=encre, inner sep=0pt, minimum width=1.55em,
+    minimum height=1.55em, anchor=base] (n) {\color{white}\mono\footnotesize #1};}}
 \titleformat{\section}
-  {\display\color{encre}\fontsize{20}{22}\selectfont}
-  {\color{lumiere}\mono\footnotesize\thesection\hspace{1.2em}}{0pt}{}
-  [\vspace{2pt}{\color{rule}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{22pt}{8pt}
+  {\display\color{encre}\fontsize{21}{23}\selectfont}
+  {\secsquare{\thesection}\hspace{0.75em}}{0pt}{}
+  [\vspace{3pt}{\color{encre}\titlerule[1.1pt]}]
+\titlespacing*{\section}{0pt}{24pt}{9pt}
 
 \titleformat{\subsection}
-  {\display\color{encre}\fontsize{14}{16}\selectfont}{}{0pt}{}
-\titlespacing*{\subsection}{0pt}{14pt}{3pt}
+  {\display\color{encre}\fontsize{14.5}{17}\selectfont}
+  {{\color{lumiere}\rule[0.5pt]{6.5pt}{6.5pt}}\hspace{0.65em}}{0pt}{}
+\titlespacing*{\subsection}{0pt}{15pt}{4pt}
 
 % eyebrow mono, majuscules espacées (comme le coffre)
 \newcommand{\eyebrow}[1]{{\mono\footnotesize\color{gris}\addfontfeature{LetterSpace=14}\MakeUppercase{#1}}}
 
-% ---------- listes ----------
-\setlist[itemize]{leftmargin=1.3em, itemsep=3pt, topsep=3pt, label=\textcolor{lumiere}{\small\textbullet}}
-\setlist[enumerate]{leftmargin=1.6em, itemsep=3pt, topsep=3pt,
-  label=\mono\color{lumiere}\footnotesize\arabic*}
+% ---------- listes (boulons carrés) ----------
+\setlist[itemize]{leftmargin=1.3em, itemsep=3pt, topsep=3pt,
+  label=\textcolor{lumiere}{\rule[0.14em]{0.4em}{0.4em}}}
+\setlist[enumerate]{leftmargin=1.7em, itemsep=3pt, topsep=3pt,
+  label=\mono\color{lumiere}\small\arabic*}
 
 % ---------- en-tête / pied ----------
 \pagestyle{fancy}\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\makeatletter
+\renewcommand{\footrule}{\vskip-\footruleskip\vskip-\footrulewidth
+  {\color{rule}\hrule\@width\headwidth\@height\footrulewidth}\vskip\footruleskip}
+\makeatother
 \newcommand{\moduletag}{}
-\fancyfoot[L]{\mono\scriptsize\color{grisclair}\addfontfeature{LetterSpace=12}\MakeUppercase{Le Coffre}}
+\fancyfoot[L]{\mono\scriptsize\color{gris}\addfontfeature{LetterSpace=12}\MakeUppercase{Le Coffre}}
 \fancyfoot[C]{\mono\scriptsize\color{grisclair}\moduletag}
-\fancyfoot[R]{\mono\scriptsize\color{grisclair}\thepage}
+\fancyfoot[R]{\mono\scriptsize\color{encre}\thepage}
 
 % ---------- blocs d'appel (callouts) ----------
-% \conseil{...} \piege{...} \aretenir{...} chacun avec un bandeau mono
+% \conseil{...} \piege{...} \aretenir{...} : pastille pleine + fond teinté
 \newtcolorbox{callout}[2]{
   enhanced, breakable, boxrule=0pt, frame hidden,
-  borderline west={2pt}{0pt}{#1},
-  colback=#1!6, colframe=#1,
-  left=14pt, right=12pt, top=10pt, bottom=10pt,
-  before skip=10pt, after skip=10pt,
-  fonttitle=\mono\footnotesize\color{#1}\addfontfeature{LetterSpace=16},
-  coltitle=#1, title={\MakeUppercase{#2}}, attach title to upper=\par\vspace{4pt} }
+  borderline west={2.5pt}{0pt}{#1},
+  colback=#1!7!white,
+  left=14pt, right=12pt, top=11pt, bottom=11pt,
+  before skip=12pt, after skip=12pt,
+  coltitle=#1,
+  title={\colorbox{#1}{\color{white}\mono\scriptsize\addfontfeature{LetterSpace=14}\MakeUppercase{\,#2\,}}},
+  attach title to upper=\par\vspace{6pt} }
 
 \newenvironment{conseil}{\begin{callout}{lumiere}{Le conseil}}{\end{callout}}
 \newenvironment{piege}{\begin{callout}{refus}{Piège classique}}{\end{callout}}
 \newenvironment{aretenir}{\begin{callout}{vert}{À retenir}}{\end{callout}}
 
 % ---------- glossaire bilingue (DNL anglais) ----------
-% \enfr{English term}{terme français}, inline
 \newcommand{\enfr}[2]{{\itshape #1}\,\textcolor{gris}{\mono\footnotesize(#2)}}
 
-% ---------- couverture de module ----------
+% ---------- couvertures : la porte du coffre ----------
+% boulon d'angle
+\newcommand{\boulon}[1]{%
+  \draw[acier!55!graphite, line width=0.6pt] #1 circle (1.5mm);
+  \fill[acier!35!graphite] #1 circle (0.8mm);}
+
+% \lecouv{NUMÉRO}{LABEL}{TITRE}{sous-titre}{ligne de métadonnées}
+\newcommand{\lecouv}[5]{%
+  \renewcommand{\moduletag}{\MakeUppercase{#3}}%
+  \thispagestyle{empty}\pagecolor{graphite}%
+  \begingroup\setlength{\parskip}{0pt}%
+  \begin{tikzpicture}[remember picture, overlay]
+    % chiffre géant, en creux dans l'acier
+    \node[anchor=north east, inner sep=0] at ([xshift=-14mm,yshift=-30mm]current page.north east)
+      {\displayheavy\fontsize{168}{168}\selectfont\color{cadre}#1};
+    % ligne haute + eyebrows
+    \draw[lueur!30!graphite, line width=0.7pt]
+      ([xshift=18mm,yshift=-24mm]current page.north west) -- ([xshift=-18mm,yshift=-24mm]current page.north east);
+    \node[anchor=south west, inner sep=0] at ([xshift=18mm,yshift=-21.5mm]current page.north west)
+      {\mono\footnotesize\color{lueur}\addfontfeature{LetterSpace=24}\MakeUppercase{Le Coffre}};
+    \node[anchor=south east, inner sep=0] at ([xshift=-18mm,yshift=-21.5mm]current page.north east)
+      {\mono\footnotesize\color{acier}\addfontfeature{LetterSpace=16}#2 #1};
+    % titre, trait de lueur, sous-titre
+    \node[anchor=south west, inner sep=0, text width=160mm, align=flush left]
+      at ([xshift=18mm,yshift=97mm]current page.south west)
+      {\display\bfseries\fontsize{46}{49}\selectfont\color{white}#3\par};
+    \draw[lueur, line width=2.4pt]
+      ([xshift=18mm,yshift=91mm]current page.south west) -- ([xshift=60mm,yshift=91mm]current page.south west);
+    \node[anchor=north west, inner sep=0, text width=152mm, align=flush left]
+      at ([xshift=18mm,yshift=85mm]current page.south west)
+      {\displaylight\fontsize{16}{21}\selectfont\color{grisclair}#4\par};
+    % ligne basse + métadonnées
+    \draw[lueur!30!graphite, line width=0.7pt]
+      ([xshift=18mm,yshift=22mm]current page.south west) -- ([xshift=-18mm,yshift=22mm]current page.south east);
+    \node[anchor=north west, inner sep=0] at ([xshift=18mm,yshift=19mm]current page.south west)
+      {\mono\scriptsize\color{acier}\addfontfeature{LetterSpace=10}#5};
+    % boulons d'angle
+    \boulon{([xshift=9mm,yshift=-9mm]current page.north west)}
+    \boulon{([xshift=-9mm,yshift=-9mm]current page.north east)}
+    \boulon{([xshift=9mm,yshift=9mm]current page.south west)}
+    \boulon{([xshift=-9mm,yshift=9mm]current page.south east)}
+  \end{tikzpicture}%
+  \endgroup
+  \null\newpage\nopagecolor}
+
 % \module{NUMÉRO}{TITRE}{sous-titre}
 \newcommand{\module}[3]{%
-  \renewcommand{\moduletag}{\MakeUppercase{#2}}%
-  \thispagestyle{empty}%
-  \vspace*{18mm}%
-  {\mono\footnotesize\color{lumiere}\addfontfeature{LetterSpace=22}\MakeUppercase{Le Coffre}\hfill
-   \mono\footnotesize\color{gris}\addfontfeature{LetterSpace=14}MODULE #1}\\[4pt]
-  {\color{rule}\rule{\linewidth}{0.6pt}}\\[26mm]
-  {\display\color{encre}\fontsize{46}{48}\selectfont #2\par}%
-  \vspace{6mm}%
-  {\displaylight\color{gris}\fontsize{16}{20}\selectfont #3\par}%
-  \vfill
-  {\color{rule}\rule{\linewidth}{0.6pt}}\\[6pt]
-  {\mono\scriptsize\color{grisclair}\addfontfeature{LetterSpace=10}%
-   HÉRITAGE DE LA CLASSE \textbullet\ DNL TECHNOLOGIE-SCIENCES \textbullet\ SECTION EUROPÉENNE}\par
-  \newpage}
+  \lecouv{#1}{MODULE}{#2}{#3}{HÉRITAGE DE LA CLASSE \textbullet\ DNL TECHNOLOGIE-SCIENCES \textbullet\ SECTION EUROPÉENNE}}
 
-% ---------- couverture de chronique (récit de concours) ----------
 % \chronique{NUMÉRO}{CONCOURS}{sous-titre}
 \newcommand{\chronique}[3]{%
-  \renewcommand{\moduletag}{\MakeUppercase{#2}}%
-  \thispagestyle{empty}%
-  \vspace*{18mm}%
-  {\mono\footnotesize\color{lumiere}\addfontfeature{LetterSpace=22}\MakeUppercase{Le Coffre}\hfill
-   \mono\footnotesize\color{gris}\addfontfeature{LetterSpace=14}CHRONIQUE #1}\\[4pt]
-  {\color{rule}\rule{\linewidth}{0.6pt}}\\[26mm]
-  {\display\color{encre}\fontsize{46}{48}\selectfont #2\par}%
-  \vspace{6mm}%
-  {\displaylight\color{gris}\fontsize{16}{20}\selectfont #3\par}%
-  \vfill
-  {\color{rule}\rule{\linewidth}{0.6pt}}\\[6pt]
-  {\mono\scriptsize\color{grisclair}\addfontfeature{LetterSpace=10}%
-   RÉCIT DE CONCOURS \textbullet\ HÉRITAGE DE LA CLASSE \textbullet\ PROMO 2026}\par
-  \newpage}
+  \lecouv{#1}{CHRONIQUE}{#2}{#3}{RÉCIT DE CONCOURS \textbullet\ HÉRITAGE DE LA CLASSE \textbullet\ PROMO 2026}}
 
 % petite exergue en ouverture de chapitre
-\newcommand{\exergue}[1]{{\displaylight\color{lumiere}\fontsize{15}{20}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\exergue}[1]{%
+\begin{tcolorbox}[blanker, breakable, borderline west={2.5pt}{0pt}{lumiere},
+  left=12pt, top=1pt, bottom=1pt, before skip=4pt, after skip=12pt]
+{\displaylight\color{encre}\fontsize{15.5}{20}\selectfont #1\par}
+\end{tcolorbox}}
