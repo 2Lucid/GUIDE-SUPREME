@@ -34,6 +34,8 @@ modules.
 | # | Chronique | Résultat |
 |---|-----------|----------|
 | 01 | **Science Factor** | Prix Lycée + Prix Orange Numérique |
+| 02 | **Faites de la science** | 2ᵉ régional (Toulon) |
+| 03 | **Concours CGénial** | Lauréat → qualifié pour la Génialissime (EUCYS) |
 
 *(D'autres chroniques s'ajouteront au fil des concours racontés.)*
 
